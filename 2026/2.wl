@@ -24,19 +24,14 @@ dist[e1_, e2_] := dist[e1, e2] = Length[FindShortestPath[G, e1, e2]] - 1
 dist @@@ Partition[input, 2, 1] // Total
 
 
-AdventOfCode[2026, 2, 1, 3743]
+AdventOfCode[2026, 2, 1, %]
 
 
 (* ::Section:: *)
 (*Part ii*)
 
 
-ord = {o, y, g, b, v, r}
+dist @@@ Partition[SortBy[input, dist[#, r] &], 2, 1] // Total
 
 
-dist @@@ Partition[
-	SortBy[input, - FirstPosition[ord, #][[1]] &],
-		2, 1] // Total
-
-
-AdventOfCode[2026, 2, 2, 6241]
+AdventOfCode[2026, 2, 2, %]
