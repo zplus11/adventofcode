@@ -7,24 +7,27 @@ Get[NotebookDirectory[] <> "../AdventOfCode.wl"]
 (*Input*)
 
 
-input = AdventOfCode[2026, 1];
+AdventOfCode[2026, 1];
+input = FromDigits /@ StringSplit[%, "\n"];
 
 
 (* ::Section:: *)
 (*Part i*)
 
 
-RepeatedTiming[
-	Times @@ Keys @ TakeLargest[
-	Counts[FromDigits /@ StringSplit[input, "\n"]], 3]]
+Times @@ Keys @ TakeLargest[
+	Counts[input], 3]
 
 
-AdventOfCode[2026, 1, 1, 281965740]
+AdventOfCode[2026, 1, 1, %]
 
 
-RepeatedTiming[
-	Times @@ Keys @ TakeSmallest[
-	Counts[FromDigits /@ StringSplit[input, "\n"]], 3]]
+(* ::Section:: *)
+(*Part ii*)
 
 
-AdventOfCode[2026, 1, 2, 143638748]
+Times @@ Keys @ TakeSmallest[
+	Counts[input], 3]
+
+
+AdventOfCode[2026, 1, 2, %]
