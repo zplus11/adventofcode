@@ -21,26 +21,26 @@ FixedPoint[SequenceReplace[#, rules] &, barcode] *) (* formalised below *)
 
 
 (* ::Text:: *)
-(*For a barcode P = {a1, a2, ..., an}, we have the following patterns:*)
+(*For a barcode P = {a1, a2, ..., an}, we consider the following patterns:*)
 
 
 (* ::Item:: *)
-(*P1 := {\[Sigma](a1), \[Sigma](a1), ..., \[Sigma](s1)} where \[Sigma](x) = (x_ | "?")*)
+(*P1 := {\[Sigma](x1), \[Sigma](x1), ..., \[Sigma](x1)} where \[Sigma](x) = (x_ | "?")*)
 
 
 (* ::Item:: *)
-(*P2 := {\[Sigma](a1), \[Sigma](a2), \[Sigma](a1), ...}*)
+(*P2 := {\[Sigma](x1), \[Sigma](x2), \[Sigma](x1), ...}*)
 
 
 (* ::Item:: *)
-(*P3 := {\[Sigma](a1), \[Sigma](a2), \[Sigma](a3), \[Sigma](a1), ...}*)
+(*P3 := {\[Sigma](x1), \[Sigma](x2), \[Sigma](x3), \[Sigma](x1), ...}*)
 
 
 (* ::Text:: *)
-(*and so on upto Pn, and test P against the patterns Pi's. Return the smallest i such that P matches Pi.*)
+(*and so on upto Pn, and test P against the patterns Pi's. Return the smallest i such that P matches Pi. We memoise the patterns:*)
 
 
-pat[n_, i_] :=
+pat[n_, i_] := pat[n, i] =
 	Module[
 		{vars = Table[Unique["x"], i]},
 		
